@@ -56,6 +56,8 @@
 
 # 1. Azure DevOps Fundamentals
 
+Azure DevOps is a set of development and delivery services used to plan work, manage source code, build and test applications, and automate deployments.
+
 Azure DevOps is Microsoft's platform for planning, source control, CI/CD, testing and package management.
 
 ```text
@@ -75,6 +77,8 @@ Core services:
 ---
 
 # 2. Core Terminology
+
+Core terminology provides the vocabulary used throughout Azure DevOps. These terms describe the people, work items, source code, automation, and deployment resources used in a DevOps workflow.
 
 | Term | Meaning |
 |---|---|
@@ -105,6 +109,8 @@ Core services:
 
 # 3. Organizations, Projects & Teams
 
+An Azure DevOps organization is the top-level container for projects. A project groups related work, repositories, pipelines, boards, and other resources, while teams organize people and work within a project.
+
 ```text
 Azure DevOps Organization
 ├── Project A
@@ -125,6 +131,8 @@ Azure DevOps Organization
 ---
 
 # 4. Azure Boards
+
+Azure Boards is the Azure DevOps work-tracking service. It helps teams plan, prioritize, track, and report work using backlogs, work items, boards, queries, and dashboards.
 
 Common work items:
 
@@ -186,6 +194,8 @@ Can display sprint progress, queries, build status and delivery metrics.
 
 # 5. Agile, Scrum & Kanban
 
+Agile is an approach to delivering software in small, frequent increments. Scrum and Kanban are two commonly used ways to organize Agile work and manage the flow from planning to delivery.
+
 ## Scrum
 
 ```text
@@ -222,6 +232,8 @@ Important terms:
 
 # 6. Azure Repos
 
+Azure Repos is the source-control service in Azure DevOps. It provides Git repositories for storing code and supports collaboration through branches, commits, pull requests, and code reviews.
+
 Azure Repos provides source control.
 
 ```text
@@ -245,6 +257,8 @@ Repository
 ---
 
 # 7. Git Fundamentals
+
+Git is a distributed version-control system used to track changes to source code. It lets developers work on branches, record changes as commits, collaborate, and safely undo or integrate changes.
 
 ```bash
 git config --global user.name "Your Name"
@@ -312,6 +326,8 @@ git push origin v1.0.0
 
 # 8. Branching Strategies
 
+A branching strategy defines how branches are created, used, merged, and maintained in a Git repository. The strategy should make collaboration, releases, hotfixes, and code integration predictable.
+
 ## Feature Branching
 
 ```text
@@ -345,6 +361,8 @@ For many modern CI/CD teams, short-lived branches and frequent integration reduc
 ---
 
 # 9. Pull Requests & Branch Policies
+
+A Pull Request is a request to merge changes from one branch into another after review and validation. Branch policies are rules that protect important branches by requiring checks such as reviewers or successful builds.
 
 Typical flow:
 
@@ -383,6 +401,8 @@ Best practices:
 
 # 10. Azure Pipelines
 
+Azure Pipelines is the Azure DevOps service for automating software build, test, packaging, and deployment workflows.
+
 Azure Pipelines automates:
 
 ```text
@@ -404,6 +424,8 @@ For modern projects, YAML is usually preferred because pipeline definitions live
 ---
 
 # 11. CI/CD
+
+CI/CD is the practice of automating the path from source-code changes to validated and deployable software. Continuous Integration focuses on frequently integrating and testing changes, while delivery and deployment automate later release steps.
 
 ## Continuous Integration
 
@@ -433,6 +455,8 @@ Commit → Build → Test → Deploy
 
 # 12. YAML Pipelines
 
+A YAML pipeline is a pipeline defined as code in a YAML file. It describes triggers, stages, jobs, tasks, variables, and deployment behavior in a version-controlled format.
+
 Basic:
 
 ```yaml
@@ -448,6 +472,8 @@ steps:
 ```
 
 ## Stages
+
+A stage is a logical major phase of a pipeline, such as Build, Test, or Deploy. Stages help organize workflow boundaries, dependencies, approvals, and environment progression.
 
 ```yaml
 stages:
@@ -467,6 +493,8 @@ stages:
 
 ## Jobs
 
+A job is a collection of steps that executes on an agent. Jobs can run sequentially or in parallel and are commonly used to divide work within a stage.
+
 ```yaml
 jobs:
   - job: Build
@@ -475,6 +503,8 @@ jobs:
 ```
 
 ## Tasks
+
+A task is a predefined pipeline action that performs a specific operation, such as running a script, publishing an artifact, or deploying to Azure.
 
 ```yaml
 steps:
@@ -489,7 +519,11 @@ steps:
 
 # 13. Triggers
 
+A trigger determines when an Azure Pipeline should run automatically. Triggers can start pipelines because of code changes, pull requests, schedules, or activity in another pipeline or resource.
+
 ## CI
+
+A continuous-integration trigger starts a pipeline when matching source-code changes are pushed to the repository.
 
 ```yaml
 trigger:
@@ -501,6 +535,8 @@ trigger:
 
 ## PR
 
+A pull-request trigger runs pipeline validation when a pull request is created or updated, helping detect problems before code is merged.
+
 ```yaml
 pr:
   branches:
@@ -510,11 +546,15 @@ pr:
 
 ## Disable CI
 
+Disabling CI prevents a pipeline from automatically starting because of source-code changes. The pipeline can still be run by another configured trigger or manually.
+
 ```yaml
 trigger: none
 ```
 
 ## Scheduled
+
+A scheduled trigger starts a pipeline at defined times regardless of whether a code change occurred.
 
 ```yaml
 schedules:
@@ -532,7 +572,11 @@ Azure Pipelines schedule cron expressions are evaluated in UTC.
 
 # 14. Variables, Parameters & Expressions
 
+Variables store values that can be reused during pipeline execution, while parameters are inputs evaluated when a pipeline is expanded. Expressions and conditions control how Azure DevOps evaluates those values and decides what runs.
+
 ## Variables
+
+A pipeline variable is a named value that can be referenced during pipeline execution. Variables are useful for configuration that may change between runs or environments.
 
 ```yaml
 variables:
@@ -548,6 +592,8 @@ steps:
 ```
 
 ## Parameters
+
+A parameter is an input supplied when a YAML pipeline is expanded or invoked. Parameters are commonly used to make templates and pipeline structure reusable and configurable.
 
 Parameters are evaluated during template expansion.
 
@@ -566,6 +612,8 @@ ${{ parameters.environment }}
 
 ## Expressions
 
+Expressions are Azure Pipelines syntax used to evaluate values or make decisions dynamically during pipeline processing and execution.
+
 ```text
 ${{ }}   Template/compile-time
 $[ ]     Runtime expression
@@ -573,6 +621,8 @@ $( )     Macro variable expansion
 ```
 
 ## Conditions
+
+A condition determines whether a stage, job, or step should run. Conditions can depend on previous results, variables, expressions, and custom logic.
 
 ```yaml
 condition: succeeded()
@@ -611,6 +661,8 @@ $(Agent.OS)
 ---
 
 # 15. Templates
+
+A pipeline template is a reusable YAML file containing common pipeline structure or steps. Templates reduce duplication and help teams standardize CI/CD across repositories and environments.
 
 Recommended structure:
 
@@ -656,7 +708,11 @@ Benefits:
 
 # 16. Agents & Agent Pools
 
+An agent is the compute machine that executes an Azure Pipeline job. An agent pool is a collection of available agents from which Azure DevOps can select an agent to run a job.
+
 ## Microsoft-hosted
+
+A Microsoft-hosted agent is a temporary build machine managed by Microsoft. Azure DevOps provides the operating system image and commonly installed tools, and the agent is normally discarded after the job finishes.
 
 ```yaml
 pool:
@@ -673,6 +729,8 @@ macos-latest
 
 ## Self-hosted
 
+A self-hosted agent is a machine that you install and manage for Azure DevOps. You control its operating system, installed tools, network access, security, updates, and capacity.
+
 You manage:
 
 ```text
@@ -688,6 +746,8 @@ Useful when pipelines need access to private networks or custom tooling.
 
 ## Agent Pool
 
+An agent pool is a group of agents registered with Azure DevOps and available to run pipeline jobs. A pipeline selects a pool, and Azure DevOps assigns an available compatible agent from that pool.
+
 ```text
 Agent Pool
 ├── Agent 1
@@ -698,6 +758,8 @@ Agent Pool
 ---
 
 # 17. Artifacts
+
+A pipeline artifact is a file or set of files produced by a pipeline and made available to later jobs, stages, or downstream processes. Artifacts allow build outputs to move through a CI/CD workflow without rebuilding them.
 
 Pipeline artifacts transfer build outputs between stages/jobs.
 
@@ -734,6 +796,8 @@ Promote
 
 # 18. Azure Artifacts
 
+Azure Artifacts is the package-management service in Azure DevOps. It provides feeds for publishing, storing, and consuming packages such as NuGet, npm, Maven, and Python packages.
+
 Azure Artifacts provides package feeds.
 
 Common ecosystems:
@@ -768,6 +832,8 @@ Build → Package → Publish Feed → Consume Package
 
 # 19. Environments
 
+An environment represents a deployment target or logical collection of deployment targets in Azure DevOps. Environments provide deployment history, approvals, checks, and control over where applications are released.
+
 Typical environments:
 
 ```text
@@ -796,6 +862,8 @@ Environments provide deployment history, resource tracking and controls such as 
 ---
 
 # 20. Approvals & Checks
+
+Approvals and checks are controls that must be satisfied before a pipeline can use a protected resource or proceed with a deployment. They are commonly used to add human approval and automated safety checks before production changes.
 
 Used to protect deployments.
 
@@ -828,7 +896,11 @@ Deploy
 
 # 21. Deployment Strategies
 
+A deployment strategy describes how a new application version is introduced to users. Common strategies include rolling, blue/green, canary, and recreate deployments, each offering different trade-offs for downtime, risk, and rollback.
+
 ## Rolling
+
+A rolling deployment gradually replaces instances of the old version with the new version. It reduces the need to stop the entire application at once, but old and new versions may temporarily run together.
 
 ```text
 Old Old Old
@@ -841,6 +913,8 @@ New New New
 ```
 
 ## Blue/Green
+
+A blue/green deployment keeps two environments: one serving the current version and another running the new version. Traffic can be switched to the new environment after validation, making rollback relatively quick.
 
 ```text
 Blue  = Current
@@ -861,11 +935,15 @@ Traffic → Blue
 
 ## Canary
 
+A canary deployment sends a small percentage of traffic or instances to the new version first. If the new version behaves correctly, exposure is increased gradually.
+
 ```text
 1% → 10% → 25% → 50% → 100%
 ```
 
 ## Recreate
+
+A recreate deployment stops or removes the existing version and then deploys the new version. It is simple but can cause downtime unless the architecture provides another available instance or environment.
 
 ```text
 Stop old
@@ -878,6 +956,8 @@ Can cause downtime.
 ---
 
 # 22. Service Connections
+
+A service connection is a securely configured connection that allows Azure DevOps pipelines to authenticate to an external service or Azure resource. It keeps connection details out of pipeline code and centralizes access control.
 
 Service connections authenticate pipelines to external resources.
 
@@ -908,7 +988,11 @@ Avoid unnecessary long-lived client secrets.
 
 # 23. Identity, RBAC & Permissions
 
+Identity and access controls determine who or what can access Azure DevOps and Azure resources and what actions they are allowed to perform. Authentication verifies identity; authorization and RBAC determine permissions.
+
 ## Authentication
+
+Authentication is the process of proving the identity of a user, application, service, or pipeline.
 
 ```text
 Who are you?
@@ -916,11 +1000,15 @@ Who are you?
 
 ## Authorization
 
+Authorization determines what an authenticated identity is allowed to do.
+
 ```text
 What are you allowed to do?
 ```
 
 ## Azure RBAC
+
+Azure role-based access control (RBAC) grants permissions to identities through roles at a defined Azure scope, such as a subscription, resource group, or resource.
 
 Common roles:
 
@@ -946,6 +1034,8 @@ Azure DevOps permissions apply to resources such as:
 ---
 
 # 24. Secrets Management
+
+Secrets management is the practice of securely storing, accessing, rotating, and protecting sensitive values such as passwords, tokens, certificates, and connection strings.
 
 Never hardcode:
 
@@ -986,6 +1076,8 @@ Preferred options:
 
 # 25. Azure Key Vault
 
+Azure Key Vault is an Azure service for securely storing and controlling access to secrets, cryptographic keys, and certificates. Pipelines and applications can retrieve secrets without hard-coding them in source code.
+
 Stores:
 
 ```text
@@ -1019,6 +1111,8 @@ Best practices:
 
 # 26. Infrastructure as Code
 
+Infrastructure as Code (IaC) means defining infrastructure through version-controlled configuration files instead of creating resources manually. IaC makes infrastructure repeatable, reviewable, and automatable.
+
 IaC defines infrastructure using version-controlled code.
 
 Benefits:
@@ -1044,6 +1138,8 @@ PowerShell
 ---
 
 # 27. Terraform + Azure DevOps
+
+Terraform is an Infrastructure as Code tool that uses configuration files to describe desired infrastructure. Azure DevOps can run Terraform through pipelines to plan, validate, apply, and manage infrastructure changes.
 
 Recommended repository:
 
@@ -1105,11 +1201,17 @@ Plan → Review → Apply
 
 # 28. Bicep & ARM
 
+Bicep is Azure’s declarative infrastructure language designed to simplify Azure Resource Manager deployments. ARM templates are JSON-based declarative templates that describe Azure resources and their configuration.
+
 ## ARM
+
+Azure Resource Manager (ARM) is Azure’s management layer for deploying and managing resources. ARM templates describe Azure infrastructure declaratively using JSON.
 
 JSON-based Azure Resource Manager templates.
 
 ## Bicep
+
+Bicep is a declarative language for defining Azure infrastructure with simpler syntax than raw ARM JSON templates.
 
 Azure-native declarative IaC language.
 
@@ -1144,7 +1246,11 @@ Deploy
 
 # 29. Azure CLI & PowerShell
 
+Azure CLI is a command-line tool for managing Azure resources and services. PowerShell is a scripting and automation environment that can use Azure modules to perform the same kinds of administrative and DevOps tasks.
+
 ## Azure CLI
+
+Azure CLI is Microsoft’s cross-platform command-line interface for creating, configuring, querying, and managing Azure resources.
 
 ```bash
 az login
@@ -1184,6 +1290,8 @@ az aks get-credentials   --resource-group rg-aks   --name aks-prod
 
 ## PowerShell
 
+PowerShell is a command-line shell and scripting language used to automate administration and DevOps tasks. Azure PowerShell modules provide commands for managing Azure resources.
+
 ```powershell
 Connect-AzAccount
 Get-AzContext
@@ -1197,6 +1305,8 @@ Get-AzKeyVault
 ---
 
 # 30. Docker & Container CI/CD
+
+Docker is a platform for building and running applications as containers. Container CI/CD builds an image, tests and scans it, stores it in a registry, and deploys that image to a runtime environment.
 
 Workflow:
 
@@ -1240,6 +1350,8 @@ docker push myregistry.azurecr.io/myapp:1.0
 
 # 31. Azure Container Registry
 
+Azure Container Registry (ACR) is a private Azure registry for storing and managing container images and related OCI artifacts. CI/CD pipelines commonly push versioned images to ACR before deploying them to services such as AKS.
+
 ACR stores container images.
 
 ```text
@@ -1275,6 +1387,8 @@ Best practices:
 ---
 
 # 32. Kubernetes & AKS
+
+Kubernetes is a container-orchestration platform that manages containerized workloads across a cluster. Azure Kubernetes Service (AKS) is Azure’s managed Kubernetes service, reducing the operational work required to run the Kubernetes control plane.
 
 CI/CD:
 
@@ -1342,6 +1456,8 @@ az aks get-credentials   --resource-group rg-aks   --name aks-prod
 
 # 33. Helm
 
+Helm is a package manager for Kubernetes. A Helm chart is a reusable package of Kubernetes resource definitions, and a release is an installed instance of a chart in a cluster.
+
 Typical chart:
 
 ```text
@@ -1375,6 +1491,8 @@ replicaCount: 3
 
 # 34. GitOps
 
+GitOps is an operating model in which Git stores the desired configuration for systems such as Kubernetes. An automated controller continuously compares desired state with actual state and reconciles differences.
+
 Git becomes the desired-state source of truth.
 
 ```text
@@ -1405,6 +1523,8 @@ Controller = Reconciliation
 ---
 
 # 35. DevSecOps
+
+DevSecOps integrates security into the software development and delivery lifecycle rather than treating security as a final step. It combines development, operations, and automated security controls.
 
 Security throughout SDLC:
 
@@ -1443,6 +1563,8 @@ Important terms:
 
 # 36. Testing
 
+Software testing verifies that an application behaves as expected and helps detect defects before and after deployment. Different test types validate different layers, from individual functions to complete user workflows.
+
 Testing pyramid:
 
 ```text
@@ -1469,6 +1591,8 @@ Azure Test Plans provides test plans, suites, test cases, manual testing and exp
 
 # 37. Monitoring & Observability
 
+Monitoring collects information about system health and behavior, while observability helps engineers understand why a system behaves a certain way. Logs, metrics, and traces provide complementary views of a system.
+
 Three pillars:
 
 ```text
@@ -1479,9 +1603,13 @@ Traces
 
 ## Azure Monitor
 
+Azure Monitor is Azure’s monitoring platform for collecting and analyzing metrics, logs, and other telemetry from Azure resources and applications.
+
 Platform monitoring.
 
 ## Log Analytics
+
+Log Analytics is the log-query and analysis capability used with Azure Monitor. It uses Kusto Query Language (KQL) to search and analyze collected log data.
 
 KQL-based log analysis.
 
@@ -1495,6 +1623,8 @@ AzureActivity
 
 ## Application Insights
 
+Application Insights is an Azure Monitor feature for application performance monitoring and telemetry. It collects information such as requests, dependencies, exceptions, availability, and distributed traces.
+
 Application telemetry:
 
 ```text
@@ -1507,6 +1637,8 @@ Distributed Tracing
 ```
 
 ## SLI / SLO / SLA
+
+An SLI is a measured indicator of service behavior, an SLO is the target value for that indicator, and an SLA is a formal service commitment, often contractual.
 
 ```text
 SLI = Measurement
@@ -1525,6 +1657,8 @@ SLA → contractual commitment
 ---
 
 # 38. Networking
+
+Networking provides the connectivity, addressing, routing, name resolution, and traffic controls required for applications and Azure DevOps agents to communicate securely.
 
 Important networking concepts for Azure DevOps:
 
@@ -1574,6 +1708,8 @@ Self-hosted agent considerations:
 
 # 39. Multi-Environment Architecture
 
+A multi-environment architecture separates application delivery into environments such as development, QA, staging, and production. This allows changes to be validated progressively while keeping production controlled.
+
 Recommended:
 
 ```text
@@ -1621,7 +1757,11 @@ stages:
 
 # 40. Advanced Pipeline Concepts
 
+Advanced pipeline features provide more control over complex CI/CD workflows, including parallel test matrices, deployment jobs, output values, pipeline resources, multiple repositories, and conditional execution.
+
 ## Matrix
+
+A matrix strategy runs the same job multiple times with different combinations of configuration values, such as operating systems or runtime versions.
 
 ```yaml
 strategy:
@@ -1633,6 +1773,8 @@ strategy:
 ```
 
 ## Deployment Job
+
+A deployment job is a specialized Azure Pipelines job designed for deploying to an environment and tracking the deployment.
 
 ```yaml
 jobs:
@@ -1647,13 +1789,19 @@ jobs:
 
 ## Output Variables
 
+Output variables are values produced by one job or stage and explicitly exposed so that later jobs or stages can consume them.
+
 Used to pass values between jobs/stages with the appropriate output-variable syntax and scope.
 
 ## Pipeline Resources
 
+Pipeline resources let a pipeline reference external resources, such as another pipeline, repository, package, or container, and can be used to trigger or consume them.
+
 Allow pipelines to consume or trigger from other pipeline/resource definitions.
 
 ## Multi-Repository Checkout
+
+Multi-repository checkout allows a pipeline to retrieve source or shared templates from more than one repository in the same run.
 
 ```yaml
 resources:
@@ -1664,6 +1812,8 @@ resources:
 ```
 
 ## Conditions
+
+A condition determines whether a stage, job, or step should run. Conditions can depend on previous results, variables, expressions, and custom logic.
 
 ```yaml
 condition: succeeded()
@@ -1679,6 +1829,8 @@ condition: and(
 ---
 
 # 41. Reliability & Performance
+
+Reliability and performance practices keep pipelines and applications dependable, responsive, and efficient. They include appropriate timeouts, retries, caching, resource sizing, monitoring, and failure-handling strategies.
 
 Pipeline optimization:
 
@@ -1720,6 +1872,8 @@ Retries should be bounded and use appropriate backoff; do not blindly retry non-
 ---
 
 # 42. Troubleshooting
+
+Troubleshooting is the systematic process of identifying, isolating, and resolving failures. Good troubleshooting uses symptoms, logs, error messages, recent changes, and controlled tests to determine the root cause.
 
 ## Pipeline does not start
 
@@ -1824,6 +1978,8 @@ Infrastructure
 
 # 43. Useful Commands
 
+Useful commands are practical CLI, Git, Docker, Kubernetes, and Azure DevOps commands used to inspect, configure, build, deploy, and troubleshoot environments.
+
 ## Git
 
 ```bash
@@ -1839,6 +1995,8 @@ git blame <file>
 ```
 
 ## Azure CLI
+
+Azure CLI is Microsoft’s cross-platform command-line interface for creating, configuring, querying, and managing Azure resources.
 
 ```bash
 az version
@@ -1879,6 +2037,8 @@ az pipelines run --name "My Pipeline"
 
 ## PowerShell
 
+PowerShell is a command-line shell and scripting language used to automate administration and DevOps tasks. Azure PowerShell modules provide commands for managing Azure resources.
+
 ```powershell
 Get-AzContext
 Get-AzResourceGroup
@@ -1891,6 +2051,8 @@ Get-AzKeyVault
 ---
 
 # 44. Production CI/CD Architecture
+
+A production CI/CD architecture defines how code moves through source control, build, test, security validation, approvals, and deployment while maintaining reliability, security, traceability, and rollback capability.
 
 ```text
                          Azure Boards
@@ -1935,6 +2097,8 @@ Developer → PR → Azure Repos → CI Pipeline
 ---
 
 # 45. Interview Checklist
+
+The interview checklist summarizes the concepts and practical areas that a Cloud or DevOps engineer should be comfortable explaining and demonstrating.
 
 ## ⭐ Beginner
 
@@ -2010,6 +2174,8 @@ Developer → PR → Azure Repos → CI Pipeline
 ---
 
 # 46. Learning Roadmap
+
+The learning roadmap organizes Azure DevOps concepts from beginner to advanced so they can be learned progressively and reinforced through hands-on projects.
 
 ```text
 Azure Fundamentals
