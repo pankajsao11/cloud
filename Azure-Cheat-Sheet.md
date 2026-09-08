@@ -2,8 +2,7 @@
 
 > A practical, GitHub-ready reference covering the most important Azure cloud concepts for **Cloud Engineers, DevOps Engineers, System Administrators, and AZ-900/AZ-104 preparation**.
 
-Microsoft's current Azure Fundamentals learning path organizes the fundamentals around cloud concepts, Azure architecture and services, and Azure management/governance. The topics below expand those areas into a practical DevOps-oriented reference. citeturn0search4turn0search13turn0search19
-
+Microsoft's current Azure Fundamentals learning path organizes the fundamentals around cloud concepts, Azure architecture and services, and Azure management/governance. The topics below expand those areas into a practical DevOps-oriented reference.
 ---
 
 ## 📚 Table of Contents
