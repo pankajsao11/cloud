@@ -426,19 +426,19 @@ Zone
 
 ## Record types
 
-  Record      Purpose
-  ----------- -------------------------------------
-  A           IPv4 address
-  AAAA        IPv6 address
-  CNAME       Alias
-  MX          Mail exchanger
-  NS          Name server
-  SOA         Zone authority
-  TXT         Text/verification/policy
-  PTR         Reverse DNS
-  SRV         Service location
-  CAA         Certificate authority authorization
-  DS/DNSKEY   DNSSEC
+| Record | Purpose |
+| :--- | :--- |
+| **A** | IPv4 address |
+| **AAAA** | IPv6 address |
+| **CNAME** | Alias |
+| **MX** | Mail exchanger |
+| **NS** | Name server |
+| **SOA** | Zone authority |
+| **TXT** | Text/verification/policy |
+| **PTR** | Reverse DNS |
+| **SRV** | Service location |
+| **CAA** | Certificate authority authorization |
+| **DS/DNSKEY** | DNSSEC |
 
 ## Resolver vs Authoritative Server
 
